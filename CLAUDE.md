@@ -46,7 +46,7 @@ forgotten.
 ## Updates
 
 Unattended, in two halves: Renovate (`renovate.json`) bumps pinned tags in
-git, and `tools/update.sh` (timer in `tools/systemd/`, 04:00) deploys - restic
+git, and `tools/update.sh` (timer in `tools/systemd/`, 04:00-04:45) deploys - restic
 snapshot of `~/.config` and `.env` to `/mnt/storage/backups/restic`, `git pull
 --ff-only`, `docker compose pull`, `up -d`. Consequences:
 

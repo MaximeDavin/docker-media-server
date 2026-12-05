@@ -8,6 +8,9 @@ Description=Nightly media server update
 [Timer]
 # Before WUD's 06:00 check, so its report reflects what is left over.
 OnCalendar=*-*-* 04:00
+# Registries (lscr.io, ghcr.io) time out or rate-limit right on the hour,
+# when everyone's nightly updates fire; spread the start over 04:00-04:45.
+RandomizedDelaySec=45m
 # Catch up after the box was off at 04:00.
 Persistent=true
 

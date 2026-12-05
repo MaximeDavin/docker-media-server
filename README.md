@@ -23,7 +23,7 @@ docker compose up -d
 ```
 
 Updates are unattended: Renovate merges minor/patch bumps of pinned tags,
-and `tools/update.sh` (systemd timer, 04:00) snapshots `~/.config` with restic,
+and `tools/update.sh` (systemd timer, 04:00-04:45) snapshots `~/.config` with restic,
 pulls the repo and images, and recreates what changed. Majors arrive as
 Renovate pull requests labelled `major`. Install and restore steps are in the
 script and timer headers.
