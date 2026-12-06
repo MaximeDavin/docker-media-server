@@ -6,7 +6,7 @@
 #   2. git pull --ff-only    - picks up Renovate's merged version bumps
 #   3. docker compose pull   - picks up new digests for latest/nightly/v3...
 #   4. docker compose up -d  - recreates only what changed
-#   5. prune dangling images, ntfy the list of recreated containers
+#   5. prune images no container uses, ntfy the list of recreated containers
 #
 # A failed snapshot or git pull aborts before anything is updated: no update
 # without a way back, and no deploying on top of a diverged checkout.
@@ -88,7 +88,9 @@ docker compose up -d --quiet-pull
 after=$(docker compose ps -a --format '{{.Name}} {{.ID}}' | sort)
 
 step=prune
-docker image prune -f >/dev/null
+# -a: also old tags Renovate bumped past, not just dangling images. Images
+# kept by any container (running or stopped, e.g. ~/mangarr-test) stay.
+docker image prune -af >/dev/null
 
 # Recreated containers get a new ID; that covers new images and changed config.
 changed=$(comm -13 <(echo "$before") <(echo "$after") | cut -d' ' -f1)
