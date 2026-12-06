@@ -57,6 +57,8 @@ trap on_exit EXIT
 
 # ------------------------------------------------------------------ snapshot
 step=snapshot
+# Already unhealthy before the pause: not ours to wait for (see below).
+pre_unhealthy=$(docker ps -q --filter health=unhealthy | sort)
 for c in $(docker compose ps --status running --format '{{.Name}}'); do
   [[ " ${NO_PAUSE[*]} " == *" $c "* ]] || paused+=("$c")
 done
@@ -71,6 +73,15 @@ restic backup --one-file-system --exclude-caches --tag nightly \
   --exclude "$HOME/.config/Code" \
   "$HOME/.config" "$REPO/.env"
 unpause
+# Docker reports a paused container as unhealthy, and it stays so until its
+# next probe after unpause (up to 30s at the default interval). A fast pull
+# then reaches `compose up` first and fails on depends_on: service_healthy
+# (invidious-db, 2026-12-06). Wait up to 2 min for that to clear.
+for _ in $(seq 60); do
+  [[ -z $(comm -13 <(echo "$pre_unhealthy") \
+    <(docker ps -q --filter health=unhealthy | sort)) ]] && break
+  sleep 2
+done
 restic forget --prune --tag nightly --keep-daily 7 --keep-weekly 4
 
 # ---------------------------------------------------------------- git pull
