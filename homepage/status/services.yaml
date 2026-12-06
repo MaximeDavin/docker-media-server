@@ -121,6 +121,13 @@
           url: http://seerr:5055
           key: {{HOMEPAGE_VAR_SEERR_KEY}}
 
+    - Maintainerr:
+        href: https://maintainerr.{{HOMEPAGE_VAR_DOMAIN}}
+        description: Library review lists
+        icon: maintainerr.png
+        server: local
+        container: maintainerr
+
 - Download:
     # No qbittorrent widget: its WebUI credentials are not in this repo, and
     # both clients sit inside gluetun's network namespace anyway. The container

@@ -126,6 +126,28 @@ services:
       - "traefik.http.routers.seerr.rule=Host(`request.${DOMAIN}`)"
       - "traefik.http.services.seerr.loadbalancer.server.port=5055"
 
+  # Library review lists from Jellyfin watch data + Seerr requests (who asked
+  # for it, did they watch it, size in Radarr/Sonarr). Review only: every
+  # collection is meant to use the "Do nothing" action and "Keep in
+  # Maintainerr only", so nothing is deleted or shown in Jellyfin - deletions
+  # stay a manual decision in Radarr/Sonarr + Seerr.
+  maintainerr:
+    extends:
+      file: common/base.yml
+      service: app
+    # Exact tag (tier 1): it holds API keys and can delete media.
+    image: ghcr.io/maintainerr/maintainerr:3.33.0
+    container_name: maintainerr
+    user: "${PUID}:${PGID}"
+    volumes:
+      - ${HOME}/.config/maintainerr:/opt/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.maintainerr.rule=Host(`maintainerr.${DOMAIN}`)"
+      - "traefik.http.routers.maintainerr.middlewares=oidc-admin@file"
+      - "traefik.http.services.maintainerr.loadbalancer.server.port=6246"
+      - 'wud.tag.include=^\d+\.\d+\.\d+$$'
+
   jfa:
     extends:
       file: common/base.yml
