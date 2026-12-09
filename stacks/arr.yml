@@ -136,7 +136,7 @@ services:
       file: common/base.yml
       service: app
     # Exact tag (tier 1): it holds API keys and can delete media.
-    image: ghcr.io/maintainerr/maintainerr:3.33.0
+    image: ghcr.io/maintainerr/maintainerr:3.34.0
     container_name: maintainerr
     user: "${PUID}:${PGID}"
     volumes:
