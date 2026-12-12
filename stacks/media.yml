@@ -37,6 +37,7 @@ services:
       - ${HOME}/.config/komga:/config
       - ${STORAGE}/comics:/comics
       - ${STORAGE}/mangas:/mangas
+      - ${STORAGE}/mangas-en:/mangas-en
       - ${STORAGE}/bds:/bds
       - ${STORAGE}/books:/books:ro
     labels:
