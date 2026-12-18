@@ -5,7 +5,7 @@ services:
     extends:
       file: common/base.yml
       service: svc
-    image: "traefik:v3.8.2"
+    image: "traefik:v3.8.3"
     container_name: "traefik"
     command:
       - "--log.level=INFO"
